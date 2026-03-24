@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>年度AI使用报告 | 桑尼</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+            color: #f8fafc;
+            line-height: 1.6;
+            padding: 2rem;
+        }
+        .container { max-width: 1200px; margin: 0 auto; }
+        h1 {
+            text-align: center;
+            font-size: 3rem;
+            margin-bottom: 0.5rem;
+            background: linear-gradient(135deg, #667eea 0%, #f093fb 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .subtitle {
+            text-align: center;
+            color: #94a3b8;
+            margin-bottom: 3rem;
+        }
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+        }
+        .stat-card {
+            background: rgba(255,255,255,0.05);
+            padding: 2rem;
+            border-radius: 16px;
+            text-align: center;
+            border: 1px solid rgba(255,255,255,0.1);
+            transition: all 0.3s;
+        }
+        .stat-card:hover {
+            transform: translateY(-5px);
+            border-color: #6366f1;
+        }
+        .stat-number {
+            font-size: 3rem;
+            font-weight: 700;
+            color: #6366f1;
+        }
+        .stat-label { color: #94a3b8; }
+        .section {
+            background: rgba(255,255,255,0.03);
+            padding: 2rem;
+            border-radius: 16px;
+            margin-bottom: 2rem;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+        h2 {
+            color: #6366f1;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1rem;
+        }
+        th, td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+        th {
+            background: rgba(99, 102, 241, 0.2);
+            color: #6366f1;
+        }
+        .tag {
+            display: inline-block;
+            background: rgba(99, 102, 241, 0.2);
+            color: #6366f1;
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            margin: 0.25rem;
+        }
+        .chart-container {
+            background: rgba(255,255,255,0.03);
+            padding: 2rem;
+            border-radius: 16px;
+            margin: 2rem 0;
+            height: 400px;
+        }
+        .tier-box {
+            background: rgba(255,255,255,0.05);
+            padding: 1.5rem;
+            border-radius: 12px;
+            margin: 1rem 0;
+            border-left: 4px solid #6366f1;
+        }
+        .tier-box.tier-2 { border-left-color: #ec4899; }
+        .tier-box.tier-3 { border-left-color: #10b981; }
+        footer {
+            text-align: center;
+            padding: 3rem 0;
+            color: #64748b;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            margin-top: 3rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>年度AI使用报告</h1>
+        <p class="subtitle">桑尼的AI工具实践总结与效率提升分析</p>
+        
+        <div class="stats">
+            <div class="stat-card">
+                <div class="stat-number">40%</div>
+                <div class="stat-label">法律研究报告效率提升</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">40%</div>
+                <div class="stat-label">诉前信息整理效率提升</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">15+</div>
+                <div class="stat-label">常用AI工具数量</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">4</div>
+                <div class="stat-label">核心工作场景</div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>📊 工作场景与工具配置</h2>
+            <table>
+                <tr>
+                    <th>工作场景</th>
+                    <th>使用工具</th>
+                    <th>效率提升</th>
+                </tr>
+                <tr>
+                    <td>法律研究报告与PPT制作</td>
+                    <td>
+                        <span class="tag">KIMI</span>
+                        <span class="tag">DeepSeek</span>
+                        <span class="tag">Nano-Banana</span>
+                        <span class="tag">威科先行</span>
+                    </td>
+                    <td>40%</td>
+                </tr>
+                <tr>
+                    <td>合同草拟与审核</td>
+                    <td>
+                        <span class="tag">Idea Lab</span>
+                        <span class="tag">通义内网版</span>
+                        <span class="tag">阿里云百炼</span>
+                    </td>
+                    <td>70%</td>
+                </tr>
+                <tr>
+                    <td>诉前调解信息收集</td>
+                    <td>
+                        <span class="tag">钉钉表单</span>
+                        <span class="tag">钉钉AI表格</span>
+                    </td>
+                    <td>40%</td>
+                </tr>
+                <tr>
+                    <td>日常AI工具探索</td>
+                    <td>
+                        <span class="tag">Idea Lab</span>
+                        <span class="tag">百炼平台</span>
+                        <span class="tag">豆包</span>
+                    </td>
+                    <td>持续优化</td>
+                </tr>
+            </table>
+        </div>
+
+        <div class="section">
+            <h2>📈 效率提升可视化</h2>
+            <div class="chart-container">
+                <canvas id="efficiencyChart"></canvas>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>🏗️ AI工具三层体系</h2>
+            <div class="tier-box">
+                <h3 style="color: #6366f1;">第一层：通用大模型</h3>
+                <p style="color: #94a3b8; margin: 0.5rem 0;">门槛低、频率高，解决基础性文本处理需求</p>
+                <p>IdeaLab、通义千问、豆包、文心一言、KIMI</p>
+            </div>
+            <div class="tier-box tier-2">
+                <h3 style="color: #ec4899;">第二层：法律AI产品</h3>
+                <p style="color: #94a3b8; margin: 0.5rem 0;">需具备提示词工程能力，专业法律分析</p>
+                <p>Claude、GPT-4、GPT系列模型 - 合同审查、案例检索、文书起草</p>
+            </div>
+            <div class="tier-box tier-3">
+                <h3 style="color: #10b981;">第三层：工作流小工具</h3>
+                <p style="color: #94a3b8; margin: 0.5rem 0;">个性化定制，流程自动化与经验沉淀</p>
+                <p>条款生成器、风险扫描仪、邮件润色助手、提示词库、模板体系</p>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>📋 四大使用原则</h2>
+            <p><strong>1. 任务导向</strong> - 以完成任务为目标，根据实际需求选择工具</p>
+            <p><strong>2. 人机协作</strong> - AI承担初筛辅助角色，最终决策权由法务人员掌握</p>
+            <p><strong>3. 持续迭代</strong> - 保持对新工具的敏感度，定期评估使用效果</p>
+            <p><strong>4. 经验沉淀</strong> - 将个人实践转化为团队知识资产</p>
+        </div>
+
+        <div class="section">
+            <h2>🔄 典型工作流程</h2>
+            <p><strong>Step 1: 框架搭建</strong> - 使用KIMI生成结构化研究框架</p>
+            <p><strong>Step 2: 多源检索</strong> - 微信公众号 + 威科先行 + 北大法宝交叉验证</p>
+            <p><strong>Step 3: 深度分析</strong> - DeepSeek进行法规对比、趋势归纳、风险识别</p>
+            <p><strong>Step 4: 视觉呈现</strong> - Nano-Banana生成配图、流程图、PPT素材</p>
+        </div>
+
+        <footer>
+            <p>桑尼的年度AI使用报告 | 2024-2025</p>
+            <p style="font-size:0.9rem;margin-top:0.5rem;">数据驱动效率，智能赋能法律工作</p>
+        </footer>
+    </div>
+
+    <script>
+        const ctx = document.getElementById('efficiencyChart').getContext('2d');
+        new Chart(ctx, {
+            type: 'bar',
+            data: {
+                labels: ['法律研究报告', '诉前信息整理', '合同审核', 'PPT制作', '法规检索'],
+                datasets: [{
+                    label: '效率提升(%)',
+                    data: [40, 40, 70, 50, 60],
+                    backgroundColor: [
+                        'rgba(99, 102, 241, 0.8)',
+                        'rgba(236, 72, 153, 0.8)',
+                        'rgba(16, 185, 129, 0.8)',
+                        'rgba(245, 158, 11, 0.8)',
+                        'rgba(59, 130, 246, 0.8)'
+                    ],
+                    borderRadius: 8
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: { legend: { display: false } },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        max: 100,
+                        ticks: { 
+                            color: '#94a3b8',
+                            callback: function(value) { return value + '%'; }
+                        },
+                        grid: { color: 'rgba(255, 255, 255, 0.1)' }
+                    },
+                    x: {
+                        ticks: { color: '#94a3b8' },
+                        grid: { display: false }
+                    }
+                }
+            }
+        });
+    </script>
+</body>
+</html>
